@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{tabularx}
+\usepackage[hidelinks]{hyperref}
+\title{Manga Library\\Software Requirements Specification}
+\author{Justin Gonzalez\\\\[0.5em]CS3338-03}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\clearpage
+\tableofcontents
+\clearpage
+
+\section*{Version History}
+\addcontentsline{toc}{section}{Version History}
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\hline
+\textbf{Version} & \textbf{Snapshot} & \textbf{Requirements added} \\
+\hline
+0.1 & Snapshot 1 & Initial layout and navigation. \\
+0.2 & Snapshot 2 & Sign-in, validation, and sign-out. \\
+0.3 & Snapshot 3 & Manga catalog and title details. \\
+1.0 & Snapshot 4 & Bookmarks, Read Later, and My Library. \\
+\hline
+\end{tabularx}
+
+\section{Introduction}
+\subsection{Purpose}
+This Software Requirements Specification (SRS) defines the expected
+behavior of Manga Library, a proposed website for browsing manga and
+saving titles to personal lists.
+
+\subsection{Intended Audience}
+The project team uses this document to guide development. Testers use
+it to define expected results in TestRail. The course instructor can
+use it to review the scope of each snapshot.
+
+\subsection{Project Overview}
+Visitors can browse manga and view title details. Signed-in readers can
+save and organize titles in My Library. The requirements describe
+planned behavior for the project simulation.
+
+\section{External Interface Requirements}
+\subsection{User Interface}
+\begin{description}
+\item[UI-01 --- Navigation (Snapshot 1).]
+The home page shall link to Browse and Sign In. Signed-in readers shall
+have access to My Library and Sign Out.
+\item[UI-02 --- Login (Snapshot 2).]
+The sign-in form shall accept an email and password. It shall sign in
+readers with valid credentials, prompt for missing fields, and display
+an error for invalid credentials. After sign-out, refreshing the page
+shall leave the reader signed out.
+\item[UI-03 --- Catalog (Snapshot 3).]
+Browse shall show one card per available manga title. Each card shall
+display the title and a cover or placeholder. An empty catalog shall
+show a message explaining that no titles are available.
+\item[UI-04 --- Title details (Snapshot 3).]
+Selecting a card shall open the matching title's details, including
+its name, cover, synopsis, and genre where available. An unavailable
+title shall show an error and offer a link back to Browse.
+\item[UI-05 --- Saving titles (Snapshot 4).]
+The details page shall provide Bookmark and Read Later actions. Saving
+shall require sign-in. Each title shall appear at most once per list.
+\item[UI-06 --- My Library (Snapshot 4).]
+My Library shall display separate Bookmarks and Read Later lists. A
+reader shall be able to remove a title from either list independently.
+Saved titles shall persist after signing out and back in. An empty list
+shall show a message explaining that it contains no saved titles.
+\end{description}
+
+\subsection{Software Interfaces}
+\begin{description}
+\item[SI-01 --- Browser and application.]
+The application shall deliver the website to a browser and handle its
+catalog, sign-in, sign-out, and saved-list requests.
+\item[SI-02 --- Account and catalog data.]
+The application shall retrieve account and catalog records from the
+database to verify sign-in and display available titles and details.
+\item[SI-03 --- Saved-list data.]
+The application shall identify the signed-in account when loading,
+adding, or removing saved titles. The database shall associate each
+entry with an account, a manga title, and a list type. Each reader's
+requests shall be limited to that reader's own entries.
+\end{description}
+
+\section{Legal and Ethical Considerations}
+\subsection{Privacy and Data Storage}
+The application shall collect the account information needed for sign-in
+and saved lists. It shall store password hashes and keep saved lists
+private by default. The team shall use fictional test accounts in
+demonstrations and keep real credentials and personal reading activity
+out of shared reports and repositories.
+
+\subsection{Content and Reader Expectations}
+The team shall use original sample content or content it has permission
+to display, including covers and any sample chapter pages. The
+interface shall identify Bookmarks and Read Later as personal lists.
+Keeping these lists private protects readers' interests from being
+exposed to other accounts.
+
+\section{Glossary}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\hline
+\textbf{Acronym} & \textbf{Meaning} \\
+\hline
+SRS & Software Requirements Specification \\
+UI & User Interface \\
+SI & Software Interface \\
+\hline
+\end{tabularx}
+\end{document}

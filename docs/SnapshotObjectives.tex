@@ -1,0 +1,46 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\title{Manga Library\\Snapshot Objectives}
+\author{CS3338-03 Group 4}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\section*{Snapshot 1 --- Start Objective}
+The goal was to define a manga-only website where readers could browse titles
+and organize manga they wanted to revisit or read later. The initial plan
+identified Home, Browse, Sign In, and My Library as the main pages and divided
+responsibilities for Jira, TestRail, LaTeX documentation, and Docker planning.
+
+\section*{Snapshot 2 --- First Checkpoint: Login}
+\textbf{Reflection.} The Start snapshot established the project scope,
+page outline, and division of work.
+
+\textbf{New objective.} Define the sign-in and sign-out flow for readers
+with an existing account. Plan the sign-in form, missing-field and
+invalid-credential feedback, and signed-in navigation. Use Jira to track
+the work and TestRail to document the expected login behavior.
+
+\section*{Snapshot 3 --- Second Checkpoint: Manga Catalog}
+\textbf{Reflection.} The login checkpoint documented how readers sign in
+and sign out and identified the cases needed to check that flow.
+
+\textbf{New objective.} Plan a catalog that displays available manga as
+cards and opens the matching details page when a card is selected. Define
+the expected behavior for an empty catalog, a missing cover, and a title
+that is unavailable. Record these cases in the catalog test run.
+
+\section*{Snapshot 4 --- Due Date Checkpoint: Bookmarks and Read Later}
+\textbf{Final reflection.} Across the snapshots, the project simulation
+defined the layout, login flow, manga catalog, and personal library. The
+final design describes how a signed-in reader saves or removes a title,
+keeps Bookmarks and Read Later separate, and sees saved titles after
+signing back in. The planned test cases cover duplicate saves, list
+removal, persistence, and separation between accounts.
+
+\textbf{Future work.} Build and run the planned flows against a working
+site, then record the observed results in TestRail. Later improvements
+could include a chapter reader for content the team has permission to
+host and an option to resume reading at the last chapter opened.
+
+\end{document}

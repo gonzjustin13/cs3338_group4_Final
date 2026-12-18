@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\title{Manga Library\\Design Specification}
+\author{Justin Gonzalez\\CS3338-03}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\clearpage
+\tableofcontents
+
+\section{Project Scope}
+This specification describes the proposed manga library for the CS3338
+project simulation. Visitors can browse manga and view title details.
+Signed-in readers can manage two personal lists in My Library.
+
+\section{Page Design}
+\subsection{Shared Navigation}
+The header displays the Manga Library name, which links to Home, and a
+Browse link. Signed-out visitors see Sign In. Signed-in readers see My
+Library and Sign Out. On narrow screens, navigation wraps or collapses
+so that controls remain visible.
+
+\subsection{Home}
+Place the header above a featured title with cover art, a short
+description, and a View Details button. Below it, show a small selection
+of catalog titles and a Browse Catalog link. Selecting a title opens its
+details page.
+
+\subsection{Sign In}
+Place the form in a centered panel with labeled Email and Password fields
+and a Sign In button. Show missing-field feedback beside the appropriate
+field and invalid-credential feedback near the form. After successful
+sign-in, return the reader to the title they were viewing or to Browse
+if they opened Sign In directly. Sign Out restores the guest navigation.
+
+\subsection{Browse}
+Arrange the catalog as a responsive grid of cards with covers and titles.
+Each card links to its own details page. A cover placeholder keeps a card
+usable if its image is missing. If the catalog is empty, show a text
+message in the grid area.
+
+\subsection{Manga Details}
+On wide screens, place the cover next to the title, synopsis, and genre.
+Stack these elements on narrow screens. Place the Bookmark and Read Later
+buttons below the description. Each button reflects whether the title is
+saved to its list. A guest who tries to save a title is directed to Sign In.
+For an unavailable title, display a message and a link back to Browse.
+
+\subsection{My Library}
+Display two tabs labeled Bookmarks and Read Later. Each tab contains a
+grid of saved titles with a link to the title details and a labeled Remove
+action. Removing a title from the current tab leaves any entry in the
+other tab in place. If a list is empty, show a short message and a Browse
+link. This page requires sign-in.
+
+\section{Application and Data}
+The browser displays pages and submits sign-in and saved-list actions.
+The application handles those actions and reads or writes records in the
+database. Account records identify the active reader. Manga records supply
+the title, cover, synopsis, and genre. Each saved record associates an
+account and a manga title with one list type. A title appears at most once
+per account per list.
+
+\section{Project Tools}
+\begin{description}
+    \item[GitHub.] Hosts the README, LaTeX documents, and snapshot reports.
+    \item[Jira.] Tracks team assignments, sprint goals, and testing tasks.
+    \item[TestRail.] Holds the test cases and run summaries for Snapshots
+    2 through 4.
+    \item[Docker Compose.] Describes the planned application and database
+    services used to run the project.
+    \item[LaTeX.] Provides the source format for the design spec and other
+    required project documents.
+\end{description}
+
+\section{Snapshot Revisions}
+\begin{enumerate}
+    \item \textbf{Start.} Outline the home page, shared navigation, and
+    planned page layout.
+    \item \textbf{Login.} Add the sign-in form, validation messages, and
+    signed-in navigation.
+    \item \textbf{Manga Catalog.} Add the Browse grid, title details, and
+    fallback displays for empty and unavailable content.
+    \item \textbf{Bookmarks and Read Later.} Add save controls, separate
+    lists in My Library, and the removal and empty-list states.
+\end{enumerate}
+\end{document}

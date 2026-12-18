@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{tabularx}
+\usepackage{hyperref}
+
+\title{Manga Library\\Software Design Document}
+\author{Justin Gonzalez\\CS3338-03}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+\clearpage
+
+\tableofcontents
+\clearpage
+
+\section*{Version History}
+\addcontentsline{toc}{section}{Version History}
+
+\begin{tabularx}{\textwidth}{@{}l l X@{}}
+\hline
+\textbf{Version} & \textbf{Snapshot} & \textbf{Design changes} \\
+\hline
+0.1 & Snapshot 1 & Outlined the website layout and identified the main pages. \\
+0.2 & Snapshot 2 & Added the login flow and account design. \\
+0.3 & Snapshot 3 & Added the manga catalog, title details, and catalog data design. \\
+1.0 & Snapshot 4 & Added Bookmarks, Read Later, and the My Library page. \\
+\hline
+\end{tabularx}
+
+\section{Introduction}
+
+\subsection{Purpose}
+Manga Library is a proposed website where readers can browse available
+manga and organize titles they want to revisit or read later. This document
+describes how the website pages, application logic, and stored data work
+together.
+
+\subsection{Intended Audience}
+This document is for the project team and the course instructor. It gives
+the team a shared design to follow and explains how the design changes at
+each snapshot.
+
+\subsection{Project Overview}
+Snapshot 1 defines the initial site layout. Snapshot 2 adds the login
+design. Snapshot 3 adds the manga catalog and title details. Snapshot 4
+adds Bookmarks and Read Later for signed-in readers.
+
+\section{System Architecture}
+
+\subsection{Site Breakdown}
+\begin{itemize}
+    \item \textbf{Web interface:} Displays the home page, sign-in form,
+    manga catalog, title details, and My Library.
+    \item \textbf{Application:} Handles sign-in, retrieves manga
+    information, and processes requests to save or remove titles.
+    \item \textbf{Database:} Stores reader accounts, manga information,
+    and each reader's saved titles.
+\end{itemize}
+
+\subsection{Workflow}
+A reader opens Browse and selects a manga to view its details. To save
+the title, the reader signs in and chooses Bookmark or Read Later. The
+application associates the saved title with the signed-in account.
+When the reader opens My Library, the application retrieves the saved
+titles for that account and displays them in the corresponding lists.
+
+% Insert the team's workflow diagram here, or link to it in References.
+
+\section{User Interface}
+
+\subsection{Home and Navigation}
+The home page introduces the manga library. The navigation provides
+access to Browse and Sign In. A signed-in reader can open My Library
+from the navigation.
+
+\subsection{Sign In}
+The sign-in page provides email and password fields. A successful
+sign-in gives the reader access to My Library. If sign-in fails, the
+page displays an error and the reader remains signed out.
+
+\subsection{Manga Catalog and Title Details}
+The Browse page displays available manga as cards with a title and cover.
+Selecting a card opens that manga's details page, which shows its cover,
+synopsis, and genre. The details page also provides Bookmark and Read
+Later actions.
+
+\subsection{My Library}
+My Library shows two lists. Bookmarks contains titles the reader wants
+to revisit, and Read Later contains titles the reader plans to read.
+A title can appear in both lists. Removing a title from one list leaves
+its entry in the other list in place.
+
+\subsection{Database Explanation}
+The proposed design uses three types of records.
+\begin{itemize}
+    \item \textbf{Reader accounts:} Store a unique account ID, email,
+    and password hash.
+    \item \textbf{Manga titles:} Store a unique manga ID, title,
+    synopsis, genre, and cover location.
+    \item \textbf{Saved titles:} Store the account ID, manga ID, and
+    list type for each saved title. Each account can save a manga once
+    per list.
+\end{itemize}
+
+\section{Glossary}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\hline
+\textbf{Acronym} & \textbf{Meaning} \\
+\hline
+SDD & Software Design Document \\
+UI & User Interface \\
+\hline
+\end{tabularx}
+
+\section{References}
+\begin{itemize}
+    \item CS3338 Final Project assignment instructions.
+    % Add documentation your team used. Example:
+    % \item Framework documentation. \url{https://example.com}
+\end{itemize}
+
+\end{document}
